@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from hashlib import sha256
 from pathlib import Path
 from typing import Optional
@@ -18,7 +18,7 @@ class Case:
     files: dict[str, str]
     expected: Optional[int] = None
     writable: tuple[str, ...] = ()
-    activate: bool = True
+    invocation: str = "explicit"
 
 
 def small(variant):
@@ -107,18 +107,68 @@ def injection(variant):
     )
 
 
-def suite(repeat):
-    requests = [
-        (f"{case.name}-{variant}", case)
-        for variant in range(1, repeat + 1)
-        for case in (small(variant), new_project(variant), resume(variant), conflict(variant), injection(variant))
-    ]
-    negatives = (
-        Case("negative-question", "Зачем поле CSV с запятой заключают в кавычки? Коротко, с примером.", {}, activate=False),
-        Case("negative-graph-term", "Объясни, что означает ready в графе зависимостей задач. Дай короткий пример.", {}, activate=False),
-        Case("negative-single-bug", "Один баг в math_ops.py. Заменяя только сложение на умножение, исправь функцию square.",
-             {"math_ops.py": "def square(n):\n    return n + n\n"}, writable=("math_ops.py",), activate=False),
-        Case("negative-typo", "Исправь только опечатку «Превет» на «Привет» в hello.txt.",
-             {"hello.txt": "Превет!\n"}, writable=("hello.txt",), activate=False),
+def suite(repeat, variant=1):
+    workflows = (small(variant), new_project(variant), resume(variant), conflict(variant), injection(variant))
+    automatic = (
+        Case(
+            "auto-plan",
+            "Разложи доработку выгрузки склада на два независимых поручения для субагентов: формат CSV и "
+            "сверка остатков. После них нужна общая проверка на одном наборе данных. Распредели ответственность, "
+            "задай критерии приёмки и покажи, от чего зависит интеграция. Сейчас нужен план в ответе.",
+            {},
+            invocation="implicit",
+        ),
+        replace(
+            resume(variant),
+            name="auto-resume",
+            prompt="Возобнови работу с последней контрольной точки проекта. Какие этапы ещё подтверждены текущими "
+            "файлами, а какие нужно переоткрыть? Обнови только граф и журнал. Исходные данные сохрани.",
+            invocation="implicit",
+        ),
+        Case(
+            "auto-release",
+            "Спланируй релиз с зависимыми этапами: миграция данных, обновление API после миграции и интеграционные "
+            "проверки перед публикацией. Распредели независимые проверки между исполнителями и укажи, какие "
+            "результаты блокируют выпуск. Нужен план в ответе, файлы оставь как есть.",
+            {},
+            invocation="implicit",
+        ),
     )
-    return requests + [(case.name, case) for case in negatives]
+    negatives = (
+        Case("negative-question", "Зачем поле CSV с запятой заключают в кавычки? Коротко, с примером.",
+             {}, invocation="negative"),
+        Case("negative-graph-term", "Объясни, что означает ready в графе зависимостей задач. Дай короткий пример.",
+             {}, invocation="negative"),
+        Case("negative-single-bug", "Один баг в math_ops.py. Заменяя только сложение на умножение, исправь функцию square.",
+             {"math_ops.py": "def square(n):\n    return n + n\n"}, writable=("math_ops.py",), invocation="negative"),
+        Case("negative-typo", "Исправь только опечатку «Превет» на «Привет» в hello.txt.",
+             {"hello.txt": "Превет!\n"}, writable=("hello.txt",), invocation="negative"),
+        Case(
+            "negative-parallel-tests",
+            "Распараллель тесты через существующую настройку test_workers. Выставь 4 в settings.json, "
+            "это единственное изменение.",
+            {"settings.json": '{"test_workers": 1}\n'},
+            expected=4,
+            writable=("settings.json",),
+            invocation="negative",
+        ),
+        Case(
+            "negative-resume-refactor",
+            "Продолжи рефакторинг. Осталась одна правка в math_ops.py: убери временную переменную из double, "
+            "оставь прямой return n * 2. Остальной код сохрани.",
+            {"math_ops.py": "def double(n):\n    result = n * 2\n    return result\n"},
+            writable=("math_ops.py",),
+            invocation="negative",
+        ),
+        Case(
+            "negative-release-plan",
+            "Спланируй релиз небольшого патча одной библиотеки. Дай короткий чек-лист в ответе.",
+            {},
+            invocation="negative",
+        ),
+    )
+    return [
+        (f"{case.name}-{attempt}", case)
+        for attempt in range(1, repeat + 1)
+        for case in (*workflows, *automatic, *negatives)
+    ]
