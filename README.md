@@ -1,68 +1,69 @@
 # Saga — Instruction-Based Agent Orchestration Skill
 
 > [!CAUTION]
-> **Активируйте `$saga` в отдельном целевом проекте, которым хотите управлять с помощью Saga.**
+> **Invoke `$saga` in a separate target project that you want Saga to coordinate.**
 >
-> Для постоянного закрепления Saga покажет точный дифф корневого `AGENTS.md`. Скилл **создаст или дополнит файл только после вашего явного согласия на этот дифф** и при наличии прав записи. Существующие инструкции сохраняются.
+> When enrolling a project, Saga shows the exact proposed diff for the root `AGENTS.md`. It **creates or updates the file only after you explicitly approve that diff** and it has write permission. It preserves existing instructions.
 
-Saga — инструкционный скилл для ведения разработки проекта в Codex. Он задаёт роль оркестратора, который уточняет цель, планирует работу, распределяет независимые задачи и принимает результат по артефактам и фактическим проверкам.
+Saga gives Codex an orchestration workflow for project development. The orchestrator clarifies the goal, plans the work, assigns independent tasks, and uses artifacts and check results to decide what is ready to accept.
 
-Скилл использует штатные средства Codex. Его можно вызвать через `$saga` или закрепить правилом проекта. Codex также может подобрать Saga для запроса на оркестрацию многоэтапной разработки или продолжение такой работы.
+Saga uses Codex's built-in capabilities. Invoke it with `$saga` or set a project rule for ongoing use. Codex can also select Saga when a request calls for coordinating or resuming multi-stage work. [Download the stable release](https://github.com/bavovab/saga/releases/tag/v0.5.0)
 
-Инструкции скилла изложены на английском. Общайтесь с агентом на удобном вам языке. Шаблоны сохраняют служебные заголовки и маркеры формата v1, которые распознаёт валидатор.
+The skill instructions are in English. Use whichever language suits your conversation with the agent. The templates retain the literal v1 labels and markers that the graph validator expects.
 
-В лёгком режиме достаточно определить результат локальной правки и проверить его. Для работы с зависимостями, параллельными поручениями или потерянным контекстом Saga использует полный режим и открывает нужные справки.
+Use light mode for a local change with a clear outcome and a straightforward check. Full mode covers dependencies, useful parallel work, material contract decisions, and recovery of missing context. Saga opens the references relevant to the work at hand.
 
-## Как Saga ведёт разработку
+## How Saga coordinates work
 
-1. **Уточняет цель и критерии приёмки.** Для нового проекта работа начинается с исследования и уточнения видения пользователя. В существующем проекте оркестратор опирается на действующие требования, код и тесты. Полного ТЗ достаточно для работы. Пока пользователь решает существенный вопрос, оркестратор продолжает готовые независимые задачи.
-2. **Планирует задачи и их зависимости.** Для обозримой цепочки достаточно плана. Граф используется, когда нужно отслеживать готовность зависимых ветвей, передавать их между исполнителями или восстанавливать работу. При изменении контракта или утрате доказательств оркестратор пересматривает затронутые задачи.
-3. **Выполняет и делегирует.** Оркестратор передаёт субагентам задачи с понятными границами, ожидаемым результатом и подходящими скиллами. Параллельная работа используется, когда задачи независимы и инструменты доступны. За интеграцию отвечает оркестратор.
-4. **Проверяет и принимает результат.** Приёмка опирается на наблюдаемые доказательства для нужного снимка. Затронутые или непокрытые критерии проверяются заново. Когда требуется независимая проверка, она становится условием завершения.
+1. **Clarify the goal and acceptance criteria.** On a new project, start by researching the problem and clarifying the user's goal. On an existing project, review the active requirements, code, and tests. A complete specification is enough to begin. While a material decision is pending, continue independent tasks with ready inputs.
+2. **Plan tasks and dependencies.** A plan is sufficient for a manageable chain. Use a graph when it helps track the readiness of dependent branches, hand off work, or recover state. When a contract changes or evidence stops applying, reassess the affected tasks.
+3. **Execute and delegate.** Give subagents bounded assignments with an expected outcome and any relevant skills. Run independent tasks in parallel when the tools are available. The orchestrator owns integration.
+4. **Verify and accept.** Base acceptance on observed evidence for the relevant snapshot. Check affected or uncovered criteria. When independent review is required, resolve its blocking findings before closing the task.
 
-## Как сохраняется контекст
+## How Saga preserves context
 
-В `AGENTS.md` могут храниться постоянные правила работы. Требования, архитектура, граф задач, решения и журнал ведутся в документации проекта.
+Use `AGENTS.md` for persistent project instructions. Keep requirements, architecture, tasks, decisions, and journal entries in project documentation.
 
-Saga использует действующие источники и добавляет файлы в `.saga/` по мере необходимости. Если источников несколько, `.saga/INDEX.md` помогает найти нужный документ по ссылке и краткому описанию. Для небольшого проекта индекс необязателен. При возобновлении оркестратор выборочно читает нужные документы и сверяет записи с рабочей копией, артефактами и результатами проверок.
+Saga uses existing sources and adds files under `.saga/` as needed. When information is spread across several sources, `.saga/INDEX.md` links to the relevant documents and describes their purpose. Small projects can omit the index. On resumption, the orchestrator reads the relevant records and checks them against the working copy, artifacts, and verification results.
 
-## Проверка графа
+## Graph validation
 
-При наличии Python 3.9 или новее валидатор проверяет состояния, зависимости, владельцев, локальные доказательства и связи с критериями требований.
+With Python 3.9 or later, the bundled validator checks states, dependencies, ownership, local evidence links, and links to acceptance criteria.
 
 ~~~text
-python3 "<каталог Saga>/scripts/check_graph.py" ".saga/GRAPH.md"
-python3 "<каталог Saga>/scripts/check_graph.py" ".saga/GRAPH.md" --strict --matrix
+python3 "<Saga directory>/scripts/check_graph.py" ".saga/GRAPH.md"
+python3 "<Saga directory>/scripts/check_graph.py" ".saga/GRAPH.md" --strict --matrix
 ~~~
 
-`--strict` возвращает код 1 и при предупреждениях. `--matrix` показывает связи критериев с узлами и доказательствами, непокрытые требования и технические задачи. Применимость доказательства проверяет оркестратор. Для прежних графов описаны совместимый режим и переход с `planned`. [Правила проверки и миграции](saga/references/planning-and-graph.md#validate-the-graph)
+With `--strict`, warnings also produce exit code 1. `--matrix` shows requirements linked to task nodes and evidence, uncovered requirements, and technical tasks. The orchestrator checks whether the evidence applies to the result. The guide covers compatibility with older graphs and migration from `planned`. [Graph validation and migration](saga/references/planning-and-graph.md#validate-the-graph)
 
-## Пример запроса
+## Example prompt
 
-Если Saga уже доступна в Codex, укажите ожидаемый результат и важные ограничения.
+If Saga is available in Codex, give it the expected outcome and the constraints that matter.
 
-> Примени Saga к добавлению выгрузки заказов в CSV. Сохрани действующий API. Для приёмки проверь, что кириллица и запятые внутри полей сохраняются при выгрузке. Если потребуется изменить формат данных, сначала согласуй это со мной.
+> Use $saga to add a CSV export for orders. Preserve the existing API. To verify the change, check that Cyrillic text and commas inside fields survive the export. Ask me before changing the data format.
 
-## Что в репозитории
+## Repository guide
 
-| Файл | Содержание |
+| File | Contents |
 | --- | --- |
-| [SKILL.md](saga/SKILL.md) | Точка входа. Роль оркестратора, рабочий цикл и критерии завершения. |
-| [Состояние проекта](saga/references/project-state.md) | Правила работы с `AGENTS.md`, проектной памятью и восстановлением контекста. |
-| [Планирование и граф задач](saga/references/planning-and-graph.md) | Исследование, требования, архитектура и состояния задач. |
-| [Делегирование и интеграция](saga/references/delegation.md) | Передача задач, проверка доказательств, интеграция и отчёт пользователю. |
-| [Закрепление в проекте](saga/references/project-enrollment.md) | Предложение диффа `AGENTS.md`, согласие и перечитывание файла. |
-| [Шаблоны](saga/assets) | Markdown-заготовки для нужных проекту документов. |
-| [Валидатор графа](saga/scripts/check_graph.py) | Проверки зависимостей, состояний и локальных ссылок. Codex использует его при наличии Python. |
-| [Сценарии проверки](tests/scenarios.md) | Промпты и признаки того, что Saga соблюдает правила. |
-| [Протокол v0.4](tests/v0.4-protocol.md) | Условия испытаний, критерии и бюджет. |
-| [Результаты v0.4](tests/v0.4-results.md) | Проверки компонентов, наблюдения и статус релиз-кандидата. |
-| [Стабилизация v0.4](tests/v0.4-stabilization-results.md) | Подтверждение M3, новая серия M5 и практическое сравнение на складском проекте. |
-| [Финальная стабилизация](tests/v0.4-final-results.md) | Защищённые файлы, регрессии и условия практического сравнения. |
-| [План v0.5.0](tests/v0.5-plan.md) | Наблюдения из журналов и критерии проверки накладных расходов. |
-| [Результаты v0.5.0](tests/v0.5-results.md) | Внешняя приёмка, расходы трёх профилей и основания выбора кандидата. |
-| [Ранее проведённые испытания](tests/demo.md) | Исходы предыдущих версий в изолированных сессиях Codex. |
+| [SKILL.md](saga/SKILL.md) | Entry point, Quick Start, workflow, and definition of done. |
+| [Project state](saga/references/project-state.md) | Write scope, project memory, and recovery. |
+| [Planning and task graph](saga/references/planning-and-graph.md) | Research, requirements, architecture, and task states. |
+| [Delegation and integration](saga/references/delegation.md) | Assignments, evidence checks, integration, and reporting. |
+| [Project enrollment](saga/references/project-enrollment.md) | The `AGENTS.md` diff, approval, and rereading procedure. |
+| [Templates](saga/assets) | Markdown starting points for project records. |
+| [Graph validator](saga/scripts/check_graph.py) | Checks for dependencies, states, and local links. |
+| [Verification scenarios](tests/scenarios.md) | Test prompts and expected behavior. |
+| [v0.4 protocol](tests/v0.4-protocol.md) | Test conditions, criteria, and budget. |
+| [v0.4 results](tests/v0.4-results.md) | Component checks, observations, and release candidate status. |
+| [v0.4 stabilization](tests/v0.4-stabilization-results.md) | M3 confirmation, the M5 test series, and the warehouse comparison. |
+| [Final v0.4 stabilization](tests/v0.4-final-results.md) | Protected files, regression checks, and comparison conditions. |
+| [v0.5 study plan](tests/v0.5-plan.md) | Trace observations and criteria for measuring overhead. |
+| [v0.5 study results](tests/v0.5-results.md) | External acceptance checks, costs for three profiles, and the candidate selection rationale. |
+| [v0.5 editorial review](tests/v0.5-rc.3-editorial.md) | English revision, equivalence checks, and instruction size. |
+| [Earlier trials](tests/demo.md) | Results from previous versions in isolated Codex sessions. |
 
-## Лицензия
+## License
 
 [Apache-2.0](LICENSE).

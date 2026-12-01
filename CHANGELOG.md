@@ -1,5 +1,10 @@
 # Изменения
 
+## v0.5.0 — 2026-12-02
+
+- Promoted the verified v0.5.0-rc.3 package to stable. The English instructions, Quick Start, and end-to-end example are included. [Editorial review](tests/v0.5-rc.3-editorial.md)
+- The repository README is now in English and documents the same project enrollment and approval workflow.
+
 ## v0.5.0-rc.3 — 2026-12-02
 
 - Инструкции, справки, примеры и пояснения к шаблонам переведены на английский. В `SKILL.md` добавлены Quick Start и сквозной пример.
