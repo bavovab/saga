@@ -1,4 +1,4 @@
-# Архитектурные и продуктовые решения
+# Architecture and product decisions
 
-| ID и дата | Решение | Основание и последствия | Подтверждение или ссылка |
+| ID and date | Decision | Rationale and consequences | Approval or link |
 | --- | --- | --- | --- |

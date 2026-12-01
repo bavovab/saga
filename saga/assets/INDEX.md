@@ -1,6 +1,6 @@
-# Индекс проектной документации
+# Project documentation index
 
-| Источник | Назначение |
+| Source | Purpose |
 | --- | --- |
 
-<!-- Добавляйте ссылки на действующие документы внутри и вне .saga и краткое назначение. -->
+<!-- Link to active documents inside and outside .saga. Briefly state the purpose of each. -->

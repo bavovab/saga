@@ -1,47 +1,47 @@
-# Состояние проекта
+# Project state
 
-## Где хранить сведения
+## Where to store information
 
-Обновляй действующий источник в разрешённых границах. Для каждого критерия, решения, состояния задачи и доказательства выбери одно основное место. В других записях оставляй краткую ссылку. Если пользователь указал документ для передачи, используй его как источник нужных сведений. Создавай разрешённый файл по шаблону только при отсутствии подходящего места для данных, которые пригодятся в работе.
+Update the existing source within the permitted write scope. Choose one primary source for each criterion, decision, task state, and piece of evidence. Link to it from other records. Use a user-designated handoff document as the source for the information it is meant to carry. Create an authorized file from a template only when necessary information has no suitable home.
 
-| Шаблон | Когда нужен |
+| Template | Use when |
 | --- | --- |
-| [REQUIREMENTS.md](../assets/REQUIREMENTS.md) | Нужно сохранить цель, ограничения и критерии приёмки. |
-| [ARCHITECTURE.md](../assets/ARCHITECTURE.md) | Важны границы компонентов, контракты и инварианты. |
-| [PLAN.md](../assets/PLAN.md) | Есть этапы и порядок интеграции. |
-| [GRAPH.md](../assets/GRAPH.md) | Нужен учёт зависимых ветвей, исполнителей или передачи состояния. |
-| [MEMORY.md](../assets/MEMORY.md) | Проверенный факт пригодится в будущих сессиях. |
-| [DECISIONS.md](../assets/DECISIONS.md) | Нужно сохранить, какой подход выбран и почему. |
-| [JOURNAL.md](../assets/JOURNAL.md) | Нужна история проверок, блокеров или восстановления. |
+| [REQUIREMENTS.md](../assets/REQUIREMENTS.md) | The goal, constraints, or acceptance criteria need a record. |
+| [ARCHITECTURE.md](../assets/ARCHITECTURE.md) | Component boundaries, contracts, and invariants matter. |
+| [PLAN.md](../assets/PLAN.md) | Work has stages or an integration sequence. |
+| [GRAPH.md](../assets/GRAPH.md) | Dependent branches, assignees, or handoffs need tracking. |
+| [MEMORY.md](../assets/MEMORY.md) | A verified fact will help in later sessions. |
+| [DECISIONS.md](../assets/DECISIONS.md) | The chosen approach and its rationale need a record. |
+| [JOURNAL.md](../assets/JOURNAL.md) | The project needs a history of checks, blockers, or recovery. |
 
-### Индекс проектной документации
+### Project documentation index
 
-Когда в нескольких источниках трудно найти нужное назначение, поддерживай [индекс](../assets/INDEX.md) со ссылками и краткими назначениями. Включай действующие документы вне `.saga/`. Если пути и назначения очевидны, используй их напрямую. Существующий индекс обновляй при добавлении, переносе, удалении источника или изменении его назначения.
+Maintain an [index](../assets/INDEX.md) with links and short descriptions when several sources make the right record hard to find. Include active documents outside `.saga/`. Use obvious paths directly. Update an existing index when a source is added, moved, removed, or repurposed.
 
-## Работа с проектной памятью
+## Maintain project memory
 
-- **Выборочное чтение.** Найди нужную запись по узлу, пути или ссылке. Переиспользуй уже прочитанное с того же снимка. Расширяй поиск, если пробел влияет на решение, продолжение или приёмку.
-- **Консолидация.** Объединяй повторяющиеся факты у их источника. Сохраняй историю решений и значимых проверок. Используй ссылки в других документах.
-- **Проверка сведений.** Сверяй факты с рабочими файлами и проверками. Критерии сверяй с подтверждёнными требованиями. Сохраняй ссылку на источник.
-- **Устаревшие сведения.** Исправь запись по подтверждённому источнику. Пока расхождение открыто, пометь сведение как неподтверждённое и приостанови зависимые действия.
-- **Контрольная точка.** Перед передачей или паузой обнови только изменившиеся сведения, нужные для следующего шага. Сохрани блокер, рабочий снимок, применимые ограничения и ссылки на годные доказательства.
-- **Общая память.** Передавай субагентам нужные ссылки или выдержки. Оркестратор проверяет предложенные обновления и определяет владельца правки общей записи.
+- **Read selectively.** Find the record by task node, path, or link. Reuse material already read from the same snapshot. Broaden the search if a gap affects a decision, continuation, or acceptance.
+- **Consolidate.** Combine duplicate facts at their source. Keep a history of decisions and significant checks. Link from other documents.
+- **Verify.** Check facts against working files and observed results. Compare criteria with confirmed requirements and retain a source link.
+- **Resolve stale records.** Correct the record from a confirmed source. While a discrepancy is open, mark the information unconfirmed and pause dependent actions.
+- **Checkpoint.** Before a handoff or pause, update only changed information needed for the next step. Keep the blocker, working snapshot, applicable restrictions, and links to valid evidence.
+- **Share.** Send subagents the links or excerpts they need. The orchestrator checks proposed updates and assigns an owner to edit shared records.
 
-Для записи в журнале разработки обычно достаточно даты, узла, наблюдения и ссылки на проверку. Сохраняй детали у источника. Исключай секреты из выдержек журналов выполнения.
+A journal entry usually needs a date, task node, observation, and link to the check. Keep detail at its source. Exclude secrets from excerpts of execution logs.
 
-**Пример записи в `MEMORY.md`.** Для проверки CSV с кириллицей и запятой в поле используй `tests/fixtures/items-csv.json`. Наличие обоих случаев сверено с файлом на снимке `a4b19cc`. При замене тестовых данных проверь, сохранились ли оба случая.
+**Example memory entry.** Use `tests/fixtures/items-csv.json` to test Cyrillic text and a comma inside a CSV field. Both cases were verified on snapshot `a4b19cc`. If the fixture changes, confirm that it still covers both cases.
 
-**Пример записи в `JOURNAL.md`.** 2026-11-28 · `T-12` · снимок `a4b19cc` · В штатном браузере выполнен сценарий «Выгрузка трёх позиций». В скачанном CSV три строки данных, поле «Склад, отдел № 2» сохранилось целиком. Артефакт `exports/warehouse-3-items.csv`.
+**Example journal entry.** 2026-11-28 · `T-12` · snapshot `a4b19cc` · Ran the three-item export in the built-in browser. The downloaded CSV has three data rows and preserves the Cyrillic value containing a comma. Artifact `exports/warehouse-3-items.csv`.
 
-## Границы записи
+## Write scope
 
-1. До изменений установи разрешённые документы и точные пути явно защищённых файлов, в том числе если пользователь указал их по назначению. Запиши решение и его доказательство в разрешённый документ. Если такого места нет, сохрани защищённый источник и уточни только место записи.
-2. Для явно защищённых файлов зафиксируй первоначальный снимок рабочих байтов до правок. Подойдёт SHA-256 по точным путям, которые можно читать, или уже известный исходный снимок тех же байтов. Для общего ограничения «остальные файлы сохранить» сверяй область записи без обхода файлов.
-3. Если работу продолжат в другой сессии, сохрани границы и исходный снимок в разрешённой записи передачи. При возобновлении восстанови их перед записью. Перед приёмкой сравни защищённые файлы с первоначальным снимком. При расхождении или отсутствии исходного снимка укажи путь и оставь его сохранность неподтверждённой.
+1. Before editing, identify authorized documents and the exact paths of explicitly protected files, including files the user identifies by purpose. Record decisions and evidence in an authorized document. If no such location exists, preserve the protected source and clarify only where to record the decision.
+2. Capture the original working bytes of explicitly protected files before edits. Use SHA-256 for the exact readable paths or an existing snapshot of the same original bytes. For a general instruction to leave other files alone, check the write scope without traversing unrelated files.
+3. If work will continue in another session, save the scope and original snapshot in an authorized handoff. Recover both before editing on resumption. Before acceptance, compare protected files against the original snapshot. If bytes differ or the snapshot is missing, identify the path and leave preservation unconfirmed.
 
-## Восстановление работы
+## Resume work
 
-1. Найди рабочую копию и действующие инструкции. Для восстановления памяти начни с `.saga/INDEX.md`, если он есть. По назначению источника из индекса определи, какая запись нужна для текущего узла или проверки, затем открой её. Архив другого модуля читай, только если он относится к текущему результату. Если индекса нет, начни с уже известной документации задачи.
-2. Сверь снимок, условия проверок и незавершённые правки. Если прежнее доказательство опирается на хэш, вычисли его по точному пути указанного в доказательстве файла. Исключи пакетное хэширование каталогов и архивов вне задачи. Для контроля границ записи сверяй целевые пути и, если доступен Git, список изменений. Требование сохранить остальные файлы соблюдай через область записи. При расхождении [проверь доказательства](delegation.md#проверка-и-интеграция) и [переоткрой затронутые узлы](planning-and-graph.md#переоткрытие-узла).
-3. Сохрани чужие правки и пригодные артефакты. Проверь, какие прежние поручения доступны. Прежде чем передать недостающую часть, убедись, что в той же области сейчас никто не правит.
-4. Обнови затронутые записи и определи следующий шаг. Если данных не хватает, назови пробел и проверку, которая поможет восстановить состояние.
+1. Find the working copy and active instructions. Start with `.saga/INDEX.md` if it exists. Use each source's stated purpose to select the record needed for the current task node or check, then open it. Read another module's archive only if it bears on the current result. Without an index, start with the task's known records.
+2. Verify the snapshot, verification conditions, and unfinished edits. Recompute any evidence hash using the exact path named in the evidence. Exclude out-of-scope directories and archives from batch hashing. Check target paths and, if available, Git's list of changes to verify write scope. Protect other files by respecting that scope. If records and files disagree, [verify the evidence](delegation.md#verify-and-integrate) and [reopen affected nodes](planning-and-graph.md#reopen-a-node).
+3. Preserve changes made by others and usable artifacts. Check which prior assignments are still available. Before assigning missing work, confirm nobody is editing the same area.
+4. Update affected records and choose the next step. If information is missing, name the gap and the check that can recover the state.

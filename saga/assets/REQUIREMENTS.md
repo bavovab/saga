@@ -1,21 +1,21 @@
-# Требования
+# Requirements
 
-## Цель и сценарии
+## Goal and scenarios
 
-## Ограничения
+## Constraints
 
-## Критерии приёмки
+## Acceptance criteria
 
 | ID | Наблюдаемый результат | Способ проверки |
 | --- | --- | --- |
 
-<!-- Записывай устойчивый ID R-n, наблюдаемый результат и способ проверки. Для отложенного или исключённого критерия начни результат с [отложено] или [исключено]. -->
+<!-- Keep the v1 column labels. Record a stable R-n ID, an observable outcome, and a verification method. Start a deferred or excluded criterion's outcome with [отложено] or [исключено]. -->
 
-## Открытые вопросы
+## Open questions
 
 ## Существенные допущения
 
-<!-- Необязательная таблица для решений, от которых напрямую зависят узлы. ID A-n, статус open или resolved, узлы через запятую. Условие снятия блокировки записывай в графе. -->
+<!-- Optional material-assumptions table for decisions that directly affect task nodes. Keep the v1 heading and column labels. Use an A-n ID, open or resolved, and comma-separated task IDs. Record the unblock condition in the graph. -->
 
 | ID | Вопрос | Статус | Затронутые узлы |
 | --- | --- | --- | --- |

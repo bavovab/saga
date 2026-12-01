@@ -1,57 +1,59 @@
-# Делегирование и интеграция
+# Delegation and integration
 
-## Распределение работы и бюджет
+## Decide whether to delegate
 
-- Решай по ожидаемой пользе. Передавай проверяемый пакет ради параллелизма, нужной экспертизы, экономии контекста или независимого взгляда на существенный риск. Сравни этот выигрыш с постановкой, ожиданием и интеграцией. Короткую локальную проверку обычно выполни сам.
-- Соблюдай ограничения пользователя и Codex. Если среда не даёт запустить ещё одного субагента, выбери очередное готовое поручение или выполни доступную часть сам.
-- Перед дополнительной итерацией проверь, какой новый результат она даст. Если следующий шаг заметно увеличивает согласованные время, расходы или объём работы, покажи, что уже проверено, предложи варианты и запроси решение перед расширением.
+- Delegate a verifiable work package when parallel execution, expertise, context savings, or an independent view of a material risk outweigh briefing, waiting, and integration costs. Usually handle a short local check yourself.
+- Follow user and Codex limits. If the environment cannot start another subagent, take the next ready assignment or complete the available part yourself.
+- Before another iteration, identify the new result it would produce. If the next step substantially increases agreed time, cost, or scope, show what is already verified, present options, and ask for a decision before expanding the work.
 
-## Постановка задачи
+## Brief the assignee
 
-Передай только контекст, необходимый для результата.
+Provide only the context needed for the result.
 
-- Идентификатор из графа при его наличии, проверяемый результат, границы работы и готовые входы из плана или графа.
-- Рабочая копия или версия исходных материалов. Укажи нужные файлы, контракты и решения. Передай разрешённую область записи и относящиеся к поручению защищённые пути, в том числе при повторной выдаче.
-- Точное имя каждого выбранного скилла и действие, для которого он нужен. Поручи прочитать `SKILL.md`, дай доступный путь, если он известен. Выбирай скиллы из доступных и учитывай проектные правила их использования. При недоступности скилла исполнитель сообщает об этом. Если его применение обязательно, согласуй замену или зафиксируй блокер. Иначе выбери выполнимый способ в рамках поручения.
-- Формат ответа. Попроси указать артефакт или изменённые файлы, фактически выполненные проверки и их результаты, применённые скиллы, блокеры и существенные отклонения.
+| Include | What to provide |
+| --- | --- |
+| Assignment | Graph ID if available, verifiable outcome, scope, and ready inputs from the plan or graph. |
+| Inputs and permissions | Working copy or source version, relevant files, contracts, and decisions. Include the permitted write scope and any protected paths relevant to the assignment, including when reassigning it. |
+| Skills | Exact skill names and the action each supports. Ask the assignee to read `SKILL.md` and provide an accessible path when known. Select available skills and follow project rules. The assignee reports an unavailable skill. If the skill is mandatory, agree on a substitute or record a blocker. Otherwise choose a workable approach within the assignment. |
+| Return format | Artifact or changed files, checks actually run and their results, skills used, blockers, and material deviations. |
 
-Передавай ссылки и короткие выдержки из проектной памяти. Используй полную историю, если в ней есть необходимые исходные сведения или ограничения, отсутствующие в выдержках. Границы роли исполнителя закреплены в [правилах применения](../SKILL.md#применение-и-роли).
+Share links or short excerpts from project memory. Include the full history if the assignee needs source information or constraints absent from the excerpts. Follow the [role boundaries](../SKILL.md#roles-and-safeguards).
 
-**Пример поручения.** `T-12` · Проверь выгрузку трёх позиций на снимке `a4b19cc` без правок проекта. Критерий приёмки `R-12` находится в `REQUIREMENTS.md`, формат CSV — в `docs/exports.md`. Прочитай `SKILL.md` скилла `playwright-cli` и примени его для проверки скачивания. При недоступности скилла сообщи об этом и используй штатный браузер, если он доступен. Укажи снимок, шаги, результат проверки трёх строк и путь к скачанному файлу.
+**Example assignment.** `T-12` · Check the export of three items on snapshot `a4b19cc` without editing the project. Acceptance criterion `R-12` is in `REQUIREMENTS.md`; `docs/exports.md` defines the CSV format. Read the `playwright-cli` skill's `SKILL.md` and use it to verify the download. If the skill is unavailable, report it and use the built-in browser if available. Return the snapshot, steps, three-row result, and downloaded file path.
 
-## Выполнение поручений
+## Run assignments
 
-- Запускай готовые задачи с согласованными контрактами. Назначай одного активного владельца каждой области правок. Общий файл передавай последовательно либо используй отдельные рабочие копии, если оправдана интеграция.
-- Пока идут поручения, выполняй независимую работу. Используй ожидание событий, когда остаётся только ждать.
-- При изменении границ приостанови затронутые поручения доступными средствами и сообщи исполнителям о решении. Сверь снимки уже полученных результатов. Перед сменой владельца проверь активные поручения и незавершённые правки.
+- Start ready work with agreed contracts. Give each edit scope one active owner. Sequence changes to a shared file, or use separate working copies when integration justifies them.
+- Advance independent work while assignments run. Wait for events when waiting is the only remaining action.
+- When scope changes, use the available controls to pause affected assignments and tell assignees about the decision. Verify the snapshots of results already returned. Before changing owners, check active assignments and unfinished edits.
 
-## Проверка и интеграция
+## Verify and integrate
 
-1. Открой артефакт. Сверь изменённые пути с разрешённой областью записи, а результат — с контрактом. Подтверди утверждения исполнителя собственным чтением, результатами тестов или повторяемым сценарием.
-2. Интегрируй совместимые изменения по зависимостям. При конфликте сверь контракт, назначь владельца исправления и перепроверь затронутые места после интеграции.
-3. Сопоставь обязательные критерии с имеющимися доказательствами до запуска тестов. Подтверди, что критерий, связанный код, контракт, тестовые входы и существенные условия совпадают. Переиспользуй наблюдаемый результат на применимом снимке. Запускай проверку для непокрытого критерия, спорного результата или изменившейся зависимости.
-4. Закрой проверки безопасности, публичного контракта, стыков изменений и границ записи в требуемом объёме. Для нового доказательства укажи критерий, команду или шаги, наблюдаемый результат и ссылку. Недоступная обязательная проверка оставляет критерий неподтверждённым.
+1. Open the artifact. Compare changed paths with the permitted write scope and the result with the contract. Confirm the assignee's claims through direct inspection, test results, or a repeatable scenario.
+2. Integrate compatible changes in dependency order. For a conflict, check the contract, assign an owner to resolve it, and recheck affected areas after integration.
+3. Match mandatory criteria to existing evidence before running tests. Confirm that the criterion, relevant code, contract, test inputs, and material conditions still match. Reuse an observed result on an applicable snapshot. Run a check for an uncovered criterion, disputed result, or changed dependency.
+4. Complete the required checks for security, the public contract, integration points, and write scope. For new evidence, record the criterion, command or steps, observed result, and link. A mandatory check that cannot run leaves its criterion unconfirmed.
 
-### Снимок для проверки
+### Record the verification snapshot
 
-В чистой рабочей копии Git запиши путь к копии и полный хэш коммита. Для грязной копии или проекта без Git:
+For a clean Git working copy, record its path and full commit hash. For a dirty copy or a project without Git:
 
-1. Запиши корень проекта и базовый коммит, если есть.
-2. Перечисли относительные пути файлов, от которых зависит проверка. Включи нужные тесты, входные данные и незакоммиченные или новые файлы. Отметь удалённые файлы, если их отсутствие важно.
-3. Для каждого существующего файла запиши SHA-256 по байтам. Отсортируй список по пути. В Linux используй `sha256sum -- "<путь>"`. В macOS подойдут `shasum -a 256 -b -- "<путь>"` или GNU `sha256sum`, если он уже доступен. В PowerShell используй `Get-FileHash -Algorithm SHA256 -LiteralPath "<путь>"`.
-4. Рядом с результатом укажи существенные параметры среды. При повторной проверке сравни пути, хэши и параметры.
+1. Record the project root and base commit, if any.
+2. List the relative paths the check depends on. Include relevant tests, inputs, and new or uncommitted files. Record deletions if the absence of a file matters.
+3. Record the byte-level SHA-256 of each existing file and sort by path. Use `sha256sum -- "<path>"` on Linux. On macOS, use `shasum -a 256 -b -- "<path>"` or GNU `sha256sum` if available. In PowerShell, use `Get-FileHash -Algorithm SHA256 -LiteralPath "<path>"`.
+4. Record material environment settings with the result. Compare paths, hashes, and settings before reusing a check.
 
-## Независимая проверка
+## Independent review
 
-Назначай проверяющего вне числа авторов результата, когда этого требует проект или пользователь, либо остаётся существенный риск, который отдельный взгляд может снизить. Например, проверь миграцию данных, изменённый публичный контракт, сложный стык, противоречивое доказательство или условия доступа. Сформулируй конкретный вопрос.
+Choose a reviewer who did not author the result when the project or user requires independence, or when a separate view can reduce a remaining material risk. Ask a specific question. Examples include a data migration, changed public contract, complex integration, conflicting evidence, and access conditions.
 
-- Дай фиксированный снимок, критерии и уже годные результаты проверок. Попроси разобрать непокрытый риск и проверить только нужные входы. Если снимок находится в общей рабочей копии, согласуй паузу в правках этой области. Поручи чтение и проверки в пределах доступных прав.
-- Попроси указать замечание, последствия и способ воспроизведения. Даже отдельный проверяющий на той же модели может пропустить тот же дефект. Подтверди критичные места тестами или повторяемыми сценариями.
+- Provide a fixed snapshot, the criteria, and existing valid results. Ask the reviewer to investigate the uncovered risk and check only the relevant inputs. For a shared working copy, agree on a pause in edits to that area. Keep review and checks within available permissions.
+- Ask for each finding, its impact, and how to reproduce it. A separate reviewer using the same model can miss the same defect. Verify critical areas with tests or repeatable scenarios.
 
-Проверь замечания по артефактам, верни подтверждённые проблемы на исправление и повтори затронутые проверки. Если независимого проверяющего привлечь нельзя, проведи доступную проверку и сообщи её результат. Если независимая проверка обязательна, оставь задачу открытой и укажи, что требуется для её завершения.
+Check findings against artifacts, return confirmed issues for repair, and rerun affected checks. If an independent reviewer is unavailable, perform the checks you can and report the results. If independent review is mandatory, leave the task open and state what would close it.
 
-## Отчёт пользователю
+## Report to the user
 
-Укажи переданный результат, выполненные проверки и остающиеся условия приёмки. Если работа упирается в блокер, назови его и действие, которое поможет его снять. Отметь существенные решения, принятые в пределах поручения.
+State what was delivered, which checks ran, and what remains for acceptance. For a blocker, give its cause and the action that could clear it. Disclose material decisions made within the assignment.
 
-**Пример итогового отчёта.** Выгрузка склада по `T-12` интегрирована в целевую рабочую копию. Скачивание проверено в браузере на снимке `a4b19cc`. В `exports/warehouse-3-items.csv` три строки данных, значение с кириллицей и запятой сохранилось. Контракт выгрузки и журнал разработки актуализированы. Критерий приёмки `R-13` остаётся открытым. Чтобы проверить импорт, нужен доступ к стенду учётной системы.
+**Example report.** Warehouse export `T-12` is integrated into the target working copy. A browser download on snapshot `a4b19cc` produced three data rows in `exports/warehouse-3-items.csv` and preserved the Cyrillic text and embedded comma. The export contract and development journal are current. Criterion `R-13` remains open until the inventory system's test environment is available to verify import.

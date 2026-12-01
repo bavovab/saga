@@ -1,6 +1,6 @@
-# Проектная память
+# Project memory
 
-| Факт | Источник и снимок | Когда перепроверить |
+| Fact | Source and snapshot | When to recheck |
 | --- | --- | --- |
 
-<!-- Здесь уместны проверенные факты, которые пригодятся в будущих сессиях. -->
+<!-- Record verified facts that will be useful in future sessions. -->

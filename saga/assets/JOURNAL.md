@@ -1,4 +1,4 @@
-# Журнал разработки
+# Development journal
 
-| Дата | Узел или событие | Снимок | Проверка и наблюдаемый результат | Доказательство или следующий шаг |
+| Date | Task node or event | Snapshot | Check and observed result | Evidence or next step |
 | --- | --- | --- | --- | --- |

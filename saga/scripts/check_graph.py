@@ -1,4 +1,4 @@
-"""Проверка формата графа Saga и его локальных связей."""
+"""Validate the Saga task graph format and its local links."""
 
 import argparse
 from dataclasses import dataclass, field
@@ -404,7 +404,7 @@ def validate_graph(source, graph_path):
 
 
 def check_graph(source, graph_path):
-    """Сохранённый интерфейс программных проверок, возвращает только ошибки."""
+    """Compatibility entry point that returns validation errors only."""
     return validate_graph(source, graph_path).errors
 
 

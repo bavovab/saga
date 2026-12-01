@@ -1,10 +1,10 @@
-# Архитектура
+# Architecture
 
-## Границы компонентов и потребители
+## Component boundaries and consumers
 
-## Контракты и инварианты
+## Contracts and invariants
 
-| Контракт | Потребители | Согласовано или подтверждено | Источник |
+| Contract | Consumers | Agreed or verified | Source |
 | --- | --- | --- | --- |
 
-## Совместимость, миграция и откат
+## Compatibility, migration, and rollback

@@ -1,12 +1,12 @@
-# План разработки
+# Development plan
 
-## Ближайший проверяемый результат
+## Next verifiable outcome
 
-## Этапы и интеграция
+## Stages and integration
 
-| Этап | Готовые и ожидаемые входы | Как проверить результат этапа |
+| Stage | Available and pending inputs | How to verify the stage outcome |
 | --- | --- | --- |
 
-<!-- Ссылайтесь на действующие узлы, если проект использует граф. -->
+<!-- Link to active nodes if the project uses a graph. -->
 
-## Допущения, которые нужно проверить
+## Assumptions to verify
